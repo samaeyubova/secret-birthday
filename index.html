@@ -34,6 +34,15 @@ button:hover{box-shadow:0 0 30px #d8b8f588}
 input{width:100%;max-width:360px;margin:10px auto 16px;padding:14px 16px;border-radius:12px;border:1px solid #a88ac7;background:#171025;color:white;font-size:16px;display:block;outline:none}
 input:focus{box-shadow:0 0 0 3px #a88ac744}
 .note{font:11px Arial,sans-serif;color:#b9a6ca;margin-top:20px;letter-spacing:.08em}
+.feedback{min-height:26px;margin:10px 0 0!important;font-size:14px!important;color:#e6d5f5}
+.success-screen{position:fixed;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:28px;background:radial-gradient(ellipse at center,#55366f 0%,#281a40 55%,#171025 100%);opacity:0;pointer-events:none;transition:opacity 1s}
+.success-screen.show{opacity:1;pointer-events:auto}
+.success-screen h2{font-size:clamp(30px,7vw,48px);font-weight:normal;line-height:1.25;text-shadow:0 0 24px #e8cfff88}
+.success-screen p{color:#e0d0ef;line-height:1.7}
+.sparkle{position:absolute;font-size:20px;color:#f4e7ff;animation:rise 2.8s ease-out forwards;pointer-events:none}
+@keyframes rise{0%{transform:translateY(25px) scale(.5);opacity:0}20%{opacity:1}100%{transform:translateY(-150px) scale(1.4);opacity:0}}
+.shake{animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 @media(max-height:700px){.moon{width:55px;height:55px}.moon:after{width:55px;height:55px;left:17px}.gate{height:145px;width:125px;margin:16px auto}.wrap{padding:15px}}
 </style>
 </head>
@@ -54,19 +63,62 @@ input:focus{box-shadow:0 0 0 3px #a88ac744}
     <div class="kicker">THE FIRST LITTLE MYSTERY</div>
     <div class="panel">
       <h2>One question for you...</h2>
-      <p>Your little puzzle will appear here.<br>Its answer will be something only the two of you understand.</p>
-      <input type="text" placeholder="A secret answer..." disabled aria-label="Puzzle answer placeholder">
-      <button type="button" disabled style="opacity:.55;cursor:default">THE PUZZLE IS COMING ✦</button>
+      <p>How do I like you to be with me?</p>
+      <input id="answer" type="text" placeholder="Type your answer..." autocomplete="off" aria-label="Your answer">
+      <button id="check" type="button">UNLOCK THE DOOR ✦</button>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
     </div>
     <div class="note">A SECRET IS WAITING BEHIND THE STARS</div>
   </section>
 </main>
+<div class="success-screen" id="success" aria-hidden="true">
+  <div>
+    <div class="kicker">THE DOOR IS OPEN</div>
+    <h2>Awww... my little cute boy is soo responsible. Shiyincha 🫶🏻</h2>
+    <p>You found your way in, Oybek.<br>And this little universe is only getting started.</p>
+    <div style="font-size:30px;margin:24px">✦ ☾ ✦</div>
+    <button id="backToPuzzle" type="button">STAY A LITTLE LONGER</button>
+  </div>
+</div>
 <script>
 const sky=document.getElementById('sky');
 for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--d',(2+Math.random()*4)+'s');s.style.setProperty('--o',(.25+Math.random()*.7));s.style.transform=`scale(${.5+Math.random()*1.5})`;sky.appendChild(s)}
 document.getElementById('enter').addEventListener('click',()=>{
  const gate=document.getElementById('gate');gate.classList.add('open');
- setTimeout(()=>{document.getElementById('welcome').classList.add('hidden');document.getElementById('puzzle').classList.remove('hidden')},650);
+ setTimeout(()=>{document.getElementById('welcome').classList.add('hidden');document.getElementById('puzzle').classList.remove('hidden');document.getElementById('answer').focus()},650);
+});
+const answer=document.getElementById('answer');
+const feedback=document.getElementById('feedback');
+const success=document.getElementById('success');
+function checkAnswer(){
+ const value=answer.value.trim().toLowerCase();
+ if(value==='rough'){
+   feedback.textContent='';
+   success.classList.add('show');
+   success.setAttribute('aria-hidden','false');
+   for(let i=0;i<24;i++){
+     const star=document.createElement('span');
+     star.className='sparkle';
+     star.textContent=['✦','✧','⋆','♥'][i%4];
+     star.style.left=(8+Math.random()*84)+'%';
+     star.style.top=(45+Math.random()*40)+'%';
+     star.style.animationDelay=(Math.random()*.9)+'s';
+     success.appendChild(star);
+     setTimeout(()=>star.remove(),4000);
+   }
+ }else{
+   feedback.textContent='Hmm... are you sure about that, darling? Try again. ✦';
+   answer.classList.remove('shake');
+   void answer.offsetWidth;
+   answer.classList.add('shake');
+   answer.focus();
+ }
+}
+document.getElementById('check').addEventListener('click',checkAnswer);
+answer.addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer()});
+document.getElementById('backToPuzzle').addEventListener('click',()=>{
+ success.classList.remove('show');
+ success.setAttribute('aria-hidden','true');
 });
 </script>
 </body>
