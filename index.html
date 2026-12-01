@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211638">
+<title>A Secret Place — For Oybek</title>
+<style>
+:root{--bg:#171025;--deep:#211638;--lav:#a88ac7;--glow:#d8b8f5;--white:#f4edf9}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--white)}
+body{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#493263 0%,#2b1d43 38%,#171025 78%);display:grid;place-items:center}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 7px 2px #d8b8f5;animation:twinkle var(--d,3s) ease-in-out infinite alternate;opacity:var(--o,.7)}
+@keyframes twinkle{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.5)}}
+.moon{position:absolute;top:9%;right:12%;width:76px;height:76px;border-radius:50%;background:#f0e4ff;box-shadow:0 0 25px 8px #d8b8f566,0 0 80px 18px #b48cdb33}
+.moon:after{content:"";position:absolute;top:-8px;left:23px;width:76px;height:76px;border-radius:50%;background:#302044}
+.wrap{position:relative;z-index:1;width:min(92vw,620px);padding:28px 22px;text-align:center}
+.kicker{font:11px/1.5 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#cdb8e1}
+h1{font-size:clamp(38px,9vw,66px);font-weight:normal;line-height:1.05;margin:15px 0;color:#f6efff;text-shadow:0 0 24px #d8b8f566}
+.sub{max-width:440px;margin:0 auto;color:#d4c5e1;font-size:17px;line-height:1.7}
+.gate{width:170px;height:205px;margin:28px auto 25px;position:relative;border:2px solid #c9a8e5;border-bottom:0;border-radius:90px 90px 8px 8px;box-shadow:0 0 20px #c18de855,inset 0 0 24px #c18de822;transition:transform 1s,opacity 1s}
+.gate:before{content:"";position:absolute;inset:12px 12px 0;border:1px solid #b994d5;border-bottom:0;border-radius:80px 80px 0 0}
+.gate:after{content:"✦";position:absolute;top:42%;left:0;right:0;color:#f4e9ff;font-size:34px;text-shadow:0 0 20px #e8cfff}
+.gate.open{transform:perspective(500px) rotateY(-65deg);opacity:.25}
+button{border:1px solid #d8b8f5;background:linear-gradient(135deg,#79599a,#4c3269);color:white;border-radius:999px;padding:15px 25px;font:12px Arial,sans-serif;letter-spacing:.16em;cursor:pointer;box-shadow:0 0 22px #c18de844;transition:transform .2s,box-shadow .2s}
+button:active{transform:scale(.97)}
+button:hover{box-shadow:0 0 30px #d8b8f588}
+.screen{transition:opacity .7s,transform .7s}
+.hidden{display:none}
+.panel{margin:24px auto 0;padding:24px 20px;border:1px solid #9c7bb8aa;border-radius:22px;background:#211638aa;box-shadow:0 0 35px #a77bc522;backdrop-filter:blur(8px)}
+.panel h2{font-weight:normal;font-size:29px;margin:0 0 12px}
+.panel p{color:#d4c5e1;line-height:1.6}
+input{width:100%;max-width:360px;margin:10px auto 16px;padding:14px 16px;border-radius:12px;border:1px solid #a88ac7;background:#171025;color:white;font-size:16px;display:block;outline:none}
+input:focus{box-shadow:0 0 0 3px #a88ac744}
+.note{font:11px Arial,sans-serif;color:#b9a6ca;margin-top:20px;letter-spacing:.08em}
+@media(max-height:700px){.moon{width:55px;height:55px}.moon:after{width:55px;height:55px;left:17px}.gate{height:145px;width:125px;margin:16px auto}.wrap{padding:15px}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"><div class="moon"></div></div>
+<main class="wrap">
+  <section class="screen" id="welcome">
+    <div class="kicker">A PRIVATE LITTLE UNIVERSE</div>
+    <h1>A Secret Place</h1>
+    <p class="sub">Somewhere in this universe, there is a little place made just for you.</p>
+    <div class="gate" id="gate" aria-hidden="true"></div>
+    <p class="sub" style="font-size:20px;color:#f0e4ff">Welcome, Oybek.</p>
+    <p class="sub" style="font-size:14px;margin:8px auto 20px">But first... you'll have to find your way in.</p>
+    <button id="enter">ENTER MY LITTLE UNIVERSE ✦</button>
+    <div class="note">MADE WITH A LITTLE MAGIC</div>
+  </section>
+  <section class="screen hidden" id="puzzle">
+    <div class="kicker">THE FIRST LITTLE MYSTERY</div>
+    <div class="panel">
+      <h2>One question for you...</h2>
+      <p>Your little puzzle will appear here.<br>Its answer will be something only the two of you understand.</p>
+      <input type="text" placeholder="A secret answer..." disabled aria-label="Puzzle answer placeholder">
+      <button type="button" disabled style="opacity:.55;cursor:default">THE PUZZLE IS COMING ✦</button>
+    </div>
+    <div class="note">A SECRET IS WAITING BEHIND THE STARS</div>
+  </section>
+</main>
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--d',(2+Math.random()*4)+'s');s.style.setProperty('--o',(.25+Math.random()*.7));s.style.transform=`scale(${.5+Math.random()*1.5})`;sky.appendChild(s)}
+document.getElementById('enter').addEventListener('click',()=>{
+ const gate=document.getElementById('gate');gate.classList.add('open');
+ setTimeout(()=>{document.getElementById('welcome').classList.add('hidden');document.getElementById('puzzle').classList.remove('hidden')},650);
+});
+</script>
+</body>
+</html>
