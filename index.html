@@ -1,125 +1,235 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#211638">
-<title>A Secret Place — For Oybek</title>
-<style>
-:root{--bg:#171025;--deep:#211638;--lav:#a88ac7;--glow:#d8b8f5;--white:#f4edf9}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--white)}
-body{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#493263 0%,#2b1d43 38%,#171025 78%);display:grid;place-items:center}
-.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
-.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 7px 2px #d8b8f5;animation:twinkle var(--d,3s) ease-in-out infinite alternate;opacity:var(--o,.7)}
-@keyframes twinkle{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.5)}}
-.moon{position:absolute;top:9%;right:12%;width:76px;height:76px;border-radius:50%;background:#f0e4ff;box-shadow:0 0 25px 8px #d8b8f566,0 0 80px 18px #b48cdb33}
-.moon:after{content:"";position:absolute;top:-8px;left:23px;width:76px;height:76px;border-radius:50%;background:#302044}
-.wrap{position:relative;z-index:1;width:min(92vw,620px);padding:28px 22px;text-align:center}
-.kicker{font:11px/1.5 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#cdb8e1}
-h1{font-size:clamp(38px,9vw,66px);font-weight:normal;line-height:1.05;margin:15px 0;color:#f6efff;text-shadow:0 0 24px #d8b8f566}
-.sub{max-width:440px;margin:0 auto;color:#d4c5e1;font-size:17px;line-height:1.7}
-.gate{width:170px;height:205px;margin:28px auto 25px;position:relative;border:2px solid #c9a8e5;border-bottom:0;border-radius:90px 90px 8px 8px;box-shadow:0 0 20px #c18de855,inset 0 0 24px #c18de822;transition:transform 1s,opacity 1s}
-.gate:before{content:"";position:absolute;inset:12px 12px 0;border:1px solid #b994d5;border-bottom:0;border-radius:80px 80px 0 0}
-.gate:after{content:"✦";position:absolute;top:42%;left:0;right:0;color:#f4e9ff;font-size:34px;text-shadow:0 0 20px #e8cfff}
-.gate.open{transform:perspective(500px) rotateY(-65deg);opacity:.25}
-button{border:1px solid #d8b8f5;background:linear-gradient(135deg,#79599a,#4c3269);color:white;border-radius:999px;padding:15px 25px;font:12px Arial,sans-serif;letter-spacing:.16em;cursor:pointer;box-shadow:0 0 22px #c18de844;transition:transform .2s,box-shadow .2s}
-button:active{transform:scale(.97)}
-button:hover{box-shadow:0 0 30px #d8b8f588}
-.screen{transition:opacity .7s,transform .7s}
-.hidden{display:none}
-.panel{margin:24px auto 0;padding:24px 20px;border:1px solid #9c7bb8aa;border-radius:22px;background:#211638aa;box-shadow:0 0 35px #a77bc522;backdrop-filter:blur(8px)}
-.panel h2{font-weight:normal;font-size:29px;margin:0 0 12px}
-.panel p{color:#d4c5e1;line-height:1.6}
-input{width:100%;max-width:360px;margin:10px auto 16px;padding:14px 16px;border-radius:12px;border:1px solid #a88ac7;background:#171025;color:white;font-size:16px;display:block;outline:none}
-input:focus{box-shadow:0 0 0 3px #a88ac744}
-.note{font:11px Arial,sans-serif;color:#b9a6ca;margin-top:20px;letter-spacing:.08em}
-.feedback{min-height:26px;margin:10px 0 0!important;font-size:14px!important;color:#e6d5f5}
-.success-screen{position:fixed;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:28px;background:radial-gradient(ellipse at center,#55366f 0%,#281a40 55%,#171025 100%);opacity:0;pointer-events:none;transition:opacity 1s}
-.success-screen.show{opacity:1;pointer-events:auto}
-.success-screen h2{font-size:clamp(30px,7vw,48px);font-weight:normal;line-height:1.25;text-shadow:0 0 24px #e8cfff88}
-.success-screen p{color:#e0d0ef;line-height:1.7}
-.sparkle{position:absolute;font-size:20px;color:#f4e7ff;animation:rise 2.8s ease-out forwards;pointer-events:none}
-@keyframes rise{0%{transform:translateY(25px) scale(.5);opacity:0}20%{opacity:1}100%{transform:translateY(-150px) scale(1.4);opacity:0}}
-.shake{animation:shake .35s ease}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-@media(max-height:700px){.moon{width:55px;height:55px}.moon:after{width:55px;height:55px;left:17px}.gate{height:145px;width:125px;margin:16px auto}.wrap{padding:15px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#130d2d">
+  <title>Our Secret Universe ✦</title>
+  <style>
+    :root {
+      --night: #100a27;
+      --purple: #211342;
+      --lavender: #d9c7ff;
+      --pink: #f3c9e8;
+      --white: #fff9ff;
+      --muted: #c8badf;
+      --gold: #f6dfb0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% 15%, rgba(111, 73, 160, .34), transparent 42%),
+        radial-gradient(ellipse at 80% 80%, rgba(111, 55, 132, .18), transparent 38%),
+        linear-gradient(145deg, #090718, var(--night) 48%, #1b1034);
+    }
+    #stars, #stars::before, #stars::after {
+      position: fixed; inset: 0; pointer-events: none; content: "";
+      background-image:
+        radial-gradient(1px 1px at 8% 17%, #fff 99%, transparent),
+        radial-gradient(1.5px 1.5px at 23% 72%, #f7dfff 99%, transparent),
+        radial-gradient(1px 1px at 44% 28%, #fff 99%, transparent),
+        radial-gradient(1.5px 1.5px at 67% 13%, #fff 99%, transparent),
+        radial-gradient(1px 1px at 83% 57%, #f5d8ff 99%, transparent),
+        radial-gradient(1px 1px at 92% 84%, #fff 99%, transparent),
+        radial-gradient(1px 1px at 57% 91%, #fff 99%, transparent),
+        radial-gradient(1px 1px at 13% 92%, #f5d8ff 99%, transparent);
+      background-size: 100% 100%;
+      animation: twinkle 5s ease-in-out infinite alternate;
+      opacity: .7;
+    }
+    #stars::before { transform: scale(1.2); animation-duration: 7s; opacity: .45; }
+    #stars::after { transform: scale(.85); animation-duration: 4s; opacity: .35; }
+    @keyframes twinkle { from { opacity: .25; } to { opacity: .85; } }
+    .moon {
+      position: fixed; top: 7%; right: 10%; width: 46px; height: 46px;
+      border-radius: 50%; background: #fff0c9;
+      box-shadow: 0 0 28px rgba(255, 231, 188, .5);
+      opacity: .9;
+    }
+    .moon::after {
+      content: ""; position: absolute; width: 42px; height: 42px; border-radius: 50%;
+      background: #160e30; left: 13px; top: -7px;
+    }
+    main {
+      position: relative; z-index: 1; min-height: 100vh;
+      display: flex; justify-content: center; align-items: center;
+      padding: 34px 18px;
+    }
+    .screen {
+      width: min(100%, 680px); text-align: center;
+      animation: appear .9s ease both;
+    }
+    @keyframes appear { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .eyebrow {
+      color: var(--gold); letter-spacing: .28em; text-transform: uppercase;
+      font: 11px Arial, sans-serif; margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(34px, 8vw, 58px); line-height: 1.08; font-weight: normal;
+      margin: 10px 0 18px; text-shadow: 0 0 24px rgba(218, 190, 255, .35);
+    }
+    h2 { font-size: clamp(27px, 6vw, 42px); font-weight: normal; margin: 12px 0 20px; }
+    p { color: var(--muted); font-size: clamp(16px, 3.8vw, 19px); line-height: 1.75; }
+    .gate {
+      width: min(270px, 68vw); height: 310px; margin: 0 auto 25px;
+      border: 1px solid rgba(226, 204, 255, .72);
+      border-radius: 140px 140px 12px 12px;
+      background: linear-gradient(180deg, rgba(189, 157, 235, .15), rgba(60, 37, 91, .24));
+      box-shadow: 0 0 28px rgba(180, 137, 240, .22), inset 0 0 35px rgba(190, 158, 255, .12);
+      display: flex; align-items: center; justify-content: center; position: relative;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+    .gate::before {
+      content: "✦"; color: #f7e4ff; font-size: 58px;
+      text-shadow: 0 0 24px #e8caff;
+    }
+    .gate::after {
+      content: ""; position: absolute; inset: 13px;
+      border: 1px solid rgba(226, 204, 255, .22);
+      border-radius: 130px 130px 7px 7px;
+    }
+    @keyframes glow { to { box-shadow: 0 0 48px rgba(180, 137, 240, .42), inset 0 0 45px rgba(190, 158, 255, .2); } }
+    .button {
+      border: 1px solid rgba(239, 218, 255, .7);
+      border-radius: 999px; padding: 15px 25px; margin: 18px 5px 0;
+      color: #211332; background: linear-gradient(110deg, #f3d9ee, #d7c2ff);
+      font: bold 12px Arial, sans-serif; letter-spacing: .13em;
+      cursor: pointer; box-shadow: 0 0 25px rgba(218, 190, 255, .22);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 0 34px rgba(218, 190, 255, .4); }
+    .button:active { transform: scale(.98); }
+    .secondary {
+      background: transparent; color: var(--lavender); border-color: rgba(217, 199, 255, .45);
+    }
+    .panel {
+      margin: 24px auto 0; padding: clamp(22px, 5vw, 38px);
+      border: 1px solid rgba(222, 201, 255, .25); border-radius: 22px;
+      background: rgba(25, 15, 48, .72); backdrop-filter: blur(8px);
+      box-shadow: 0 15px 55px rgba(0,0,0,.22);
+    }
+    input {
+      width: min(100%, 340px); display: block; margin: 22px auto 8px;
+      padding: 15px 18px; border-radius: 12px; border: 1px solid #a88bc9;
+      background: rgba(255,255,255,.08); color: white; text-align: center;
+      font: 16px Arial, sans-serif; outline: none;
+    }
+    input:focus { border-color: #f0d8ff; box-shadow: 0 0 16px rgba(218,190,255,.2); }
+    input::placeholder { color: #b8a8ca; }
+    .message { min-height: 32px; color: var(--pink); font-style: italic; }
+    .shake { animation: shake .35s; }
+    @keyframes shake { 25%, 75% { transform: translateX(-6px); } 50%, 100% { transform: translateX(6px); } }
+    .heart { font-size: 31px; margin: 12px 0; filter: drop-shadow(0 0 12px rgba(255,190,225,.4)); }
+    .hidden { display: none !important; }
+    .chapter-mark { color: var(--gold); letter-spacing: .22em; font: 11px Arial, sans-serif; text-transform: uppercase; }
+    .script {
+      color: #f4d9ef; font-style: italic; font-size: clamp(19px, 4.7vw, 25px);
+      line-height: 1.6; margin: 20px auto;
+    }
+    .divider {
+      width: 110px; height: 1px; margin: 25px auto;
+      background: linear-gradient(90deg, transparent, #d9c7ff, transparent);
+    }
+    .sparkle { color: #f9e3ff; display: inline-block; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-7px) rotate(12deg); } }
+    footer { margin-top: 32px; color: rgba(218,199,235,.55); font: 10px Arial,sans-serif; letter-spacing: .12em; }
+    @media (max-height: 700px) { .gate { height: 220px; } }
+  </style>
 </head>
 <body>
-<div class="sky" id="sky"><div class="moon"></div></div>
-<main class="wrap">
-  <section class="screen" id="welcome">
-    <div class="kicker">A PRIVATE LITTLE UNIVERSE</div>
-    <h1>A Secret Place</h1>
-    <p class="sub">Somewhere in this universe, there is a little place made just for you.</p>
-    <div class="gate" id="gate" aria-hidden="true"></div>
-    <p class="sub" style="font-size:20px;color:#f0e4ff">Welcome, Oybek.</p>
-    <p class="sub" style="font-size:14px;margin:8px auto 20px">But first... you'll have to find your way in.</p>
-    <button id="enter">ENTER MY LITTLE UNIVERSE ✦</button>
-    <div class="note">MADE WITH A LITTLE MAGIC</div>
-  </section>
-  <section class="screen hidden" id="puzzle">
-    <div class="kicker">THE FIRST LITTLE MYSTERY</div>
-    <div class="panel">
-      <h2>One question for you...</h2>
-      <p>How do I like you to be with me?</p>
-      <input id="answer" type="text" placeholder="Type your answer..." autocomplete="off" aria-label="Your answer">
-      <button id="check" type="button">UNLOCK THE DOOR ✦</button>
-      <p id="feedback" class="feedback" aria-live="polite"></p>
-    </div>
-    <div class="note">A SECRET IS WAITING BEHIND THE STARS</div>
-  </section>
-</main>
-<div class="success-screen" id="success" aria-hidden="true">
-  <div>
-    <div class="kicker">THE DOOR IS OPEN</div>
-    <h2>Awww... my little cute boy is soo responsible. Shiyincha 🫶🏻</h2>
-    <p>You found your way in, Oybek.<br>And this little universe is only getting started.</p>
-    <div style="font-size:30px;margin:24px">✦ ☾ ✦</div>
-    <button id="backToPuzzle" type="button">STAY A LITTLE LONGER</button>
-  </div>
-</div>
-<script>
-const sky=document.getElementById('sky');
-for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--d',(2+Math.random()*4)+'s');s.style.setProperty('--o',(.25+Math.random()*.7));s.style.transform=`scale(${.5+Math.random()*1.5})`;sky.appendChild(s)}
-document.getElementById('enter').addEventListener('click',()=>{
- const gate=document.getElementById('gate');gate.classList.add('open');
- setTimeout(()=>{document.getElementById('welcome').classList.add('hidden');document.getElementById('puzzle').classList.remove('hidden');document.getElementById('answer').focus()},650);
-});
-const answer=document.getElementById('answer');
-const feedback=document.getElementById('feedback');
-const success=document.getElementById('success');
-function checkAnswer(){
- const value=answer.value.trim().toLowerCase();
- if(value==='rough'){
-   feedback.textContent='';
-   success.classList.add('show');
-   success.setAttribute('aria-hidden','false');
-   for(let i=0;i<24;i++){
-     const star=document.createElement('span');
-     star.className='sparkle';
-     star.textContent=['✦','✧','⋆','♥'][i%4];
-     star.style.left=(8+Math.random()*84)+'%';
-     star.style.top=(45+Math.random()*40)+'%';
-     star.style.animationDelay=(Math.random()*.9)+'s';
-     success.appendChild(star);
-     setTimeout(()=>star.remove(),4000);
-   }
- }else{
-   feedback.textContent='Hmm... are you sure about that, darling? Try again. ✦';
-   answer.classList.remove('shake');
-   void answer.offsetWidth;
-   answer.classList.add('shake');
-   answer.focus();
- }
-}
-document.getElementById('check').addEventListener('click',checkAnswer);
-answer.addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer()});
-document.getElementById('backToPuzzle').addEventListener('click',()=>{
- success.classList.remove('show');
- success.setAttribute('aria-hidden','true');
-});
-</script>
+  <div id="stars"></div><div class="moon"></div>
+  <main>
+    <!-- SCREEN 1: Welcome -->
+    <section class="screen" id="welcome">
+      <div class="eyebrow">A little universe, just for you</div>
+      <div class="gate"></div>
+      <h1>A Secret Place</h1>
+      <p>Somewhere in this universe, there is a little place made just for you.<br>
+      <span style="color:#f4d9ef">Welcome, Oybek.</span><br>
+      But first... you'll have to find your way in.</p>
+      <button class="button" onclick="showScreen('puzzle')">ENTER MY LITTLE UNIVERSE ✦</button>
+      <footer>MADE WITH A LITTLE MAGIC & A LOT OF LOVE</footer>
+    </section>
+
+    <!-- SCREEN 2: Original password puzzle -->
+    <section class="screen hidden" id="puzzle">
+      <div class="eyebrow">A tiny riddle for my knight</div>
+      <div class="panel">
+        <div class="heart">🌙</div>
+        <h2>Before you enter...</h2>
+        <p>How do I like you to be with me?</p>
+        <input id="answer" type="text" placeholder="Your answer..." autocomplete="off">
+        <div class="message" id="wrongMessage"></div>
+        <button class="button" onclick="checkAnswer()">UNLOCK THE GATE ✦</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Correct answer -->
+    <section class="screen hidden" id="success">
+      <div class="eyebrow">The gate is open</div>
+      <div class="heart">✨ 💜 ✨</div>
+      <h1>Awww...</h1>
+      <p class="script">My little cute boy is soo responsible.<br>Shiyincha 🫶🏻</p>
+      <div class="divider"></div>
+      <p>You found your way in, Oybek.<br>And this little universe is only getting started.</p>
+      <button class="button" onclick="showScreen('chapterTwo')">CONTINUE ✦</button>
+    </section>
+
+    <!-- SCREEN 4: Chapter Two -->
+    <section class="screen hidden" id="chapterTwo">
+      <div class="chapter-mark">Chapter II · The Princess's Little Games</div>
+      <div class="panel">
+        <div class="heart"><span class="sparkle">✦</span> 🌸 <span class="sparkle">✦</span></div>
+        <h1 style="font-size:clamp(31px,7vw,49px)">Awww... Look who's here!</h1>
+        <p class="script">My knight, my love, my troublemaker,<br>my hero, love of my life... 🫠🌸💘</p>
+        <div class="divider"></div>
+        <p class="script">Soo fine... My cutie knight made me proud again.<br>Just as I expected him to. 🫠🌸💘</p>
+        <div class="divider"></div>
+        <p class="script">Let's see how you'll handle your princess's little games. 😏🫦❤️‍🔥</p>
+        <button class="button" onclick="showScreen('comingSoon')">ACCEPT THE CHALLENGES ✦</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: Placeholder for the game / Q&A to be added next -->
+    <section class="screen hidden" id="comingSoon">
+      <div class="eyebrow">The princess is preparing something...</div>
+      <div class="panel">
+        <div class="heart">👑 ✨ 🗝️</div>
+        <h2>Your next adventure awaits.</h2>
+        <p>Be ready, my knight.<br>Your princess has a few little games for you. 😏</p>
+        <p style="color:#f4d9ef">To be continued...</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(screen => screen.classList.add('hidden'));
+      const next = document.getElementById(id);
+      next.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function checkAnswer() {
+      const input = document.getElementById('answer');
+      const value = input.value.trim().toLowerCase();
+      const message = document.getElementById('wrongMessage');
+      if (value === 'rough') {
+        showScreen('success');
+      } else {
+        message.textContent = "Hmm... are you sure about that, darling? Try again. ✦";
+        input.classList.remove('shake');
+        void input.offsetWidth;
+        input.classList.add('shake');
+        input.focus();
+      }
+    }
+    document.getElementById('answer').addEventListener('keydown', event => {
+      if (event.key === 'Enter') checkAnswer();
+    });
+  </script>
 </body>
 </html>
