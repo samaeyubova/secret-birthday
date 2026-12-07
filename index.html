@@ -85,6 +85,15 @@ button{font-family:Georgia,serif;cursor:pointer}
 .ultimate-heart{width:78px;height:72px;filter:drop-shadow(0 0 12px #ff8bba) drop-shadow(0 0 28px #ffb36b);animation:warmBeat .72s ease-in-out infinite}
 .ultimate-heart path{fill:url(#ultimateHeartGradient);stroke:#ffe8d5;stroke-width:1.4}
 
+.nickname-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:25px auto 0;max-width:470px}
+.nickname-item{min-width:0}.nickname-card{width:100%;min-height:62px;padding:14px 10px;border:1px solid #e1c7f366;border-radius:15px;background:linear-gradient(145deg,#ffffff12,#d9b9ff0b);color:#fff0fa;font-size:15px;letter-spacing:.3px;box-shadow:0 5px 18px #0002;transition:transform .2s,border-color .2s,background .2s}
+.nickname-card:active{transform:scale(.97);background:#e2baf522}
+.nickname-card.open{border-color:#f2bce7;background:linear-gradient(145deg,#f2bce722,#d9b9ff18)}
+.nickname-detail{display:none;margin-top:7px;margin-top:-5px;padding:14px 13px;border:1px solid #f2bce755;border-radius:13px;background:#10091b99;color:#f5e6f3;font-size:14px;line-height:1.6;text-align:center;animation:fade .3s ease both}
+.nickname-detail.show{display:block}
+.nickname-hint{font-size:13px;color:#cbb8d9;margin-top:8px}
+@media(max-width:390px){.nickname-grid{gap:9px}.nickname-card{font-size:14px;padding:12px 7px}}
+
 @media(max-width:390px){.panel{padding:27px 16px}.option{font-size:14px;padding:13px}}
 #starfield{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
 .star{position:absolute;display:block;width:var(--size,3px);height:var(--size,3px);left:var(--x);top:var(--y);border-radius:50%;background:#fff9ff;box-shadow:0 0 5px 1px #f5dfff,0 0 12px 2px #cda6ff;opacity:.2;transform:scale(.65);animation:starGlow var(--duration,3s) ease-in-out var(--delay,0s) infinite}
@@ -102,6 +111,7 @@ button{font-family:Georgia,serif;cursor:pointer}
 <div id="starfield" aria-hidden="true"></div>
 <div id="fireworks-layer" aria-hidden="true"></div>
 <div id="rose-rain" aria-hidden="true"></div>
+ 
 <section class="screen active" id="welcome"><div class="panel">
  <div class="moon">☾</div><div class="eyebrow">A little universe, just for you</div><div class="gate"></div><h1>A Secret Place</h1>
  <p>Somewhere in this universe, there is a little place made just for you. Welcome, Oybek. But first... you'll have to find your way in.</p>
@@ -130,7 +140,7 @@ button{font-family:Georgia,serif;cursor:pointer}
  <button class="main-btn" onclick="showScreen('questionOne')">ACCEPT THE CHALLENGES ✦</button>
 </div></section>
 
-<section class="screen" id="questionOne"><div class="panel">
+ <section class="screen" id="questionOne"><div class="panel">
  <div class="chapter">The Princess's Little Games · Question 01</div><h2>How did our very first conversation begin?</h2>
  <div class="option-list" id="options">
   <button class="option" onclick="answerQuestion('A')"><span class="letter">A</span><span>Saying “Let's improve our English together.”</span></button>
@@ -149,7 +159,8 @@ button{font-family:Georgia,serif;cursor:pointer}
   <h2>HOW?!</h2><p>How dare you?! Try again, like a good little boy!!!</p><button class="try-btn" onclick="tryAgain()">TRY AGAIN ✦</button>
  </div>
 </div></section>
-<section class="screen" id="questionTwo"><div class="panel">
+
+ <section class="screen" id="questionTwo"><div class="panel">
  <div class="chapter">The Princess's Little Games · Question 02</div><h2>What did you do when I felt bad and said something rude about myself?</h2>
  <div class="option-list" id="optionsTwo">
   <button class="option" onclick="answerQuestionTwo('A')"><span class="letter">A</span><span>You wrote a biography about me and then said “I actually made it for your birthday. But you need to read it right now.”</span></button>
@@ -168,7 +179,8 @@ button{font-family:Georgia,serif;cursor:pointer}
   <h2>Oh, really?</h2><p>I thought you would remember it. You made me disappointed.</p><button class="try-btn" onclick="tryAgainTwo()">TRY AGAIN ✦</button>
  </div>
 </div></section>
-<section class="screen" id="questionThree"><div class="panel">
+
+ <section class="screen" id="questionThree"><div class="panel">
  <div class="chapter">The Princess's Little Games · Question 03</div>
  <h2>What did we want to watch in our first movie night?</h2>
  <div class="option-list" id="optionsThree">
@@ -189,7 +201,8 @@ button{font-family:Georgia,serif;cursor:pointer}
   <h2>Hmm...</h2><p>Okay. No problem. You can try again... .</p><button class="try-btn" onclick="tryAgainThree()">TRY AGAIN ✦</button>
  </div>
 </div></section>
-<section class="screen" id="questionFour"><div class="panel">
+
+ <section class="screen" id="questionFour"><div class="panel">
  <div class="chapter">The Princess's Little Games · Question 04</div><h2>How did we imagine us in our future wedding before?</h2>
  <div class="option-list" id="optionsFour">
   <button class="option" onclick="answerQuestionFour('A')"><span class="letter">A</span><span>We sit in our place anxiously and stare at our phones, send messages each others instead of talking face to face.</span></button>
@@ -201,7 +214,8 @@ button{font-family:Georgia,serif;cursor:pointer}
  </div>
  <div class="reaction wrong" id="wrongReactionFour"><div class="fire-area"><span class="ember e1"></span><span class="ember e2"></span><span class="ember e3"></span><span class="ember e4"></span><div class="flame"></div></div><h2>Ahahaha.</h2><p>I felt disappointed again, but no problem, that's okay. I admit, it's hard to find.</p><button class="try-btn" onclick="tryAgainFour()">TRY AGAIN ✦</button></div>
 </div></section>
-<section class="screen" id="questionFive"><div class="panel">
+
+ <section class="screen" id="questionFive"><div class="panel">
  <div class="chapter">The Princess's Little Games · Question 05</div><h2>Where did you plan to go for our Honey Moon before?</h2>
  <div class="option-list" id="optionsFive">
   <button class="option" onclick="answerQuestionFive('A')"><span class="letter">A</span><span>United Arab Emirates.</span></button>
@@ -216,7 +230,8 @@ button{font-family:Georgia,serif;cursor:pointer}
   <h2>Okay... .</h2><p>You still did great. Don't lose your hope. You can try again.</p><button class="try-btn" onclick="tryAgainFive()">TRY AGAIN ✦</button>
  </div>
 </div></section>
-<section class="screen" id="questionSix"><div class="panel">
+
+ <section class="screen" id="questionSix"><div class="panel">
  <div class="chapter">The Princess's Little Games · Question 06</div><h2>What was our biggest and main dream and still... what's it?</h2>
  <div class="option-list" id="optionsSix">
   <button class="option" onclick="answerQuestionSix('A')"><span class="letter">A</span><span>To travel the world together</span></button>
@@ -226,12 +241,39 @@ button{font-family:Georgia,serif;cursor:pointer}
  <div class="reaction correct" id="correctReactionSix"><div class="flower-area"><span class="spark a">✧</span><span class="spark b">✦</span><span class="spark c">✧</span><span class="spark d">✦</span><svg class="flower" viewBox="0 0 100 100"><path class="petal" d="M50 4 L64 36 L96 50 L64 64 L50 96 L36 64 L4 50 L36 36 Z"/><path d="M50 29 L71 50 L50 71 L29 50 Z" fill="#fff0ff"/><circle class="core" cx="50" cy="50" r="5"/></svg></div>
   <div class="ultimate-heart-area" aria-hidden="true"><svg class="ultimate-heart" viewBox="0 0 100 90"><defs><linearGradient id="ultimateHeartGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c7"/><stop offset=".48" stop-color="#ff9fc9"/><stop offset="1" stop-color="#ed4d91"/></linearGradient></defs><path d="M50 82 C39 70 8 48 8 28 C8 5 36 1 50 23 C64 1 92 5 92 28 C92 48 61 70 50 82Z"/></svg></div>
   <h2>Awww... .</h2><p>Yes... That's true. I believed you would find, my lovely man.</p>
+   <button class="main-btn" onclick="showScreen('afterQuestions')">Next ✦</button>
  </div>
  <div class="reaction wrong" id="wrongReactionSix"><div class="cry-area" aria-hidden="true"><span class="tear t1"></span><span class="tear t2"></span><span class="tear t3"></span><div class="cry-face">🥺</div></div>
   <div class="heart-break-area" aria-hidden="true"><span class="heart-shard s1"></span><span class="heart-shard s2"></span><span class="heart-shard s3"></span><span class="heart-shard s4"></span><div class="broken-heart"><svg viewBox="0 0 100 90"><path class="heart-left" d="M49 78 C39 69 8 48 8 27 C8 8 32 2 46 18 L50 24 L49 78Z"/><path class="heart-right" d="M51 78 C62 68 92 48 92 27 C92 8 68 2 54 18 L50 24 L51 78Z"/><path class="heart-crack" d="M50 22 L43 35 L53 43 L45 54 L53 62 L49 77"/></svg></div></div>
   <h2>Really?</h2><p>Did you really think this? Nothing more?</p><button class="try-btn" onclick="tryAgainSix()">TRY AGAIN ✦</button>
  </div>
 </div></section>
+
+<section class="screen" id="afterQuestions"><div class="panel">
+ <div class="moon">✦</div>
+ <div class="eyebrow">One more little thing</div>
+ <h2>Why are you staying. Move on. Hurry, yigitim.</h2>
+ <button class="main-btn" onclick="showScreen('nicknameMuseum')">Press me</button>
+</div></section>
+
+ <section class="screen" id="nicknameMuseum"><div class="panel">
+ <div class="chapter">A little collection · Just for you</div>
+ <h1>The Nickname Museum</h1>
+ <p>Every name has its own little story. Tap one, my love.</p>
+ <div class="nickname-grid">
+  <div class="nickname-item"><button class="nickname-card" id="card-cocoa" onclick="toggleNickname('cocoa')">Cocoa Milk</button><div class="nickname-detail" id="detail-cocoa">You look as tasty as cocoa milk, with your lovely cocoa-milk skin tone.</div></div>
+  <div class="nickname-item"><button class="nickname-card" id="card-oppa" onclick="toggleNickname('oppa')">Oppa</button><div class="nickname-detail" id="detail-oppa">I know you like being called Oppa, but I also have to annoy you with my sleeve jokes.</div></div>
+  <div class="nickname-item"><button class="nickname-card" id="card-sensei" onclick="toggleNickname('sensei')">Sensei</button><div class="nickname-detail" id="detail-sensei">You teach me Uzbek. Besides, I should respect my older uncle/grandpa, shouldn't I?</div></div>
+  <div class="nickname-item"><button class="nickname-card" id="card-bigfoot" onclick="toggleNickname('bigfoot')">Bigfoot</button><div class="nickname-detail" id="detail-bigfoot">You're tall as Bigfoot from the Bigfoot animation.</div></div>
+  <div class="nickname-item"><button class="nickname-card" id="card-koala" onclick="toggleNickname('koala')">Koala</button><div class="nickname-detail" id="detail-koala">My little sleepy, lazy koala.</div></div>
+  <div class="nickname-item"><button class="nickname-card" id="card-aircon" onclick="toggleNickname('aircon')">Air Conditioner</button><div class="nickname-detail" id="detail-aircon">For being my cool fan. But you're much taller and bigger than a fan, so you deserve to be my air conditioner instead.</div></div>
+  <div class="nickname-item"><button class="nickname-card" id="card-microwave" onclick="toggleNickname('microwave')">Microwave</button><div class="nickname-detail" id="detail-microwave">Your warm presence, care, and voice make me feel like a meal being warmed up in a microwave.</div></div>
+  <div class="nickname-item"><button class="nickname-card" id="card-oyubekuru" onclick="toggleNickname('oyubekuru')">Oyubekuru</button><div class="nickname-detail" id="detail-oyubekuru">My Japanese Oybek.</div></div>
+  <div class="nickname-item"><button class="nickname-card" id="card-aybek" onclick="toggleNickname('aybek')">Aybək</button><div class="nickname-detail" id="detail-aybek">You're my man, so you deserve an Azerbaijani name, too.</div></div>
+ </div>
+ <p class="nickname-hint">A tiny museum of the names only we understand. ♡</p>
+</div></section>
+
 <script>
 (function(){
  const field=document.getElementById('starfield');if(!field)return;
@@ -293,6 +335,15 @@ function answerQuestionFive(choice){document.querySelectorAll('#optionsFive .opt
 function tryAgainFive(){document.getElementById('wrongReactionFive').classList.remove('show');document.querySelectorAll('#optionsFive .option').forEach(b=>b.disabled=false);}
 function answerQuestionSix(choice){document.querySelectorAll('#optionsSix .option').forEach(b=>b.disabled=true);if(choice==='B'){finalDreamEffect();correctAnswerEffect();setTimeout(correctAnswerEffect,350);setTimeout(correctAnswerEffect,700);document.getElementById('correctReactionSix').classList.add('show');}else{wrongAnswerEffect();document.getElementById('wrongReactionSix').classList.add('show');}}
 function tryAgainSix(){document.getElementById('wrongReactionSix').classList.remove('show');document.querySelectorAll('#optionsSix .option').forEach(b=>b.disabled=false);}
+
+function toggleNickname(name){
+ const detail=document.getElementById('detail-'+name);
+ const card=document.getElementById('card-'+name);
+ if(!detail||!card)return;
+ const opening=!detail.classList.contains('show');
+ detail.classList.toggle('show',opening);
+ card.classList.toggle('open',opening);
+}
 
 </script>
 </body>
