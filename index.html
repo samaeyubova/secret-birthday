@@ -29,8 +29,7 @@ button{font-family:Georgia,serif;cursor:pointer}
 .feedback{min-height:24px;color:#ffd0e6;font-size:14px}
 .option-list{display:grid;gap:12px;margin:25px auto 0;max-width:480px}
 .option{display:flex;align-items:flex-start;gap:12px;width:100%;padding:15px;border:1px solid #e1c7f344;border-radius:15px;background:#ffffff09;color:#fff0fa;text-align:left;font-size:15px;line-height:1.5}
-.option:active{background:#e2baf522}
-.option:disabled{opacity:.58;cursor:default}
+.option:active{background:#e2baf522}.option:disabled{opacity:.58;cursor:default}
 .letter{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:50%;background:#dcbafc25;color:#f5ddff;font:13px Arial,sans-serif}
 .reaction{display:none;margin:25px auto 0;padding:22px 8px 0;border-top:1px solid #e3c4f333}
 .reaction.show{display:block;animation:fade .45s ease both}
@@ -38,17 +37,14 @@ button{font-family:Georgia,serif;cursor:pointer}
 .reaction.correct h2{color:#ffd9f4;text-shadow:0 0 18px #ee9cdd88}
 .reaction.wrong h2{color:#ff9a62;text-shadow:0 0 18px #ff3e1e99}
 .try-btn{margin-top:10px;padding:12px 20px;border:1px solid #ffc08b88;border-radius:25px;background:#3c1b24;color:#ffe0c7;letter-spacing:1px}
-/* Custom animated crystal flowers: drawn as shapes, not emoji */
 .flower-area{height:116px;display:flex;align-items:center;justify-content:center;gap:12px;position:relative}
 .flower{width:78px;height:78px;filter:drop-shadow(0 0 9px #f2a9e6);animation:flower-dance 2.8s ease-in-out infinite}
 .flower.secondary{width:47px;height:47px;opacity:.8;animation-delay:.6s}
 @keyframes flower-dance{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-8px) rotate(8deg) scale(1.07)}}
-.petal{fill:url(#petals);stroke:#ffe9ff;stroke-width:1.2}
-.core{fill:#fff8ff;filter:drop-shadow(0 0 5px white)}
+.petal{fill:url(#petals);stroke:#ffe9ff;stroke-width:1.2}.core{fill:#fff8ff;filter:drop-shadow(0 0 5px white)}
 .spark{position:absolute;color:#fff1ff;animation:sparkle 1.8s ease-in-out infinite}
 .spark.a{left:13%;top:12%}.spark.b{right:15%;top:20%;animation-delay:.6s}.spark.c{left:23%;bottom:5%;animation-delay:1s}.spark.d{right:24%;bottom:7%;animation-delay:1.3s}
 @keyframes sparkle{0%,100%{opacity:.15;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(45deg)}}
-/* Angry, flickering flame and rising embers */
 .fire-area{height:126px;position:relative;display:flex;align-items:center;justify-content:center;overflow:visible}
 .flame{position:relative;width:68px;height:98px;transform-origin:50% 95%;filter:drop-shadow(0 0 9px #ff5922) drop-shadow(0 0 22px #e52c16);animation:rage .32s ease-in-out infinite alternate}
 .flame:before{content:"";position:absolute;inset:4px 5px 0;background:linear-gradient(160deg,#fff4ae 0%,#ffc04c 25%,#ff6c20 58%,#d91d20 100%);clip-path:polygon(50% 0,63% 24%,87% 13%,79% 42%,100% 60%,82% 100%,18% 100%,0 64%,22% 44%,17% 24%,39% 34%);border-radius:50%;transform:rotate(4deg)}
@@ -58,7 +54,6 @@ button{font-family:Georgia,serif;cursor:pointer}
 .ember{position:absolute;width:5px;height:8px;border-radius:50%;background:#ffb44e;box-shadow:0 0 9px #ff5426;opacity:0;animation:rise 1.7s linear infinite}
 .ember.e1{left:37%;bottom:8%;animation-delay:0s}.ember.e2{left:59%;bottom:5%;animation-delay:.5s}.ember.e3{left:45%;bottom:12%;animation-delay:1s}.ember.e4{left:65%;bottom:0;animation-delay:1.3s}
 @keyframes rise{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(17px,-105px) scale(0)}}
-/* Shattering heart for the second question's wrong answer */
 .heart-break-area{height:112px;display:flex;align-items:center;justify-content:center;position:relative;overflow:visible}
 .broken-heart{width:88px;height:82px;position:relative;filter:drop-shadow(0 0 10px #ff345f) drop-shadow(0 0 22px #e20d3d);animation:heartPulse .55s ease-in-out infinite alternate}
 .broken-heart svg{width:100%;height:100%;overflow:visible}
@@ -66,302 +61,162 @@ button{font-family:Georgia,serif;cursor:pointer}
 .heart-right{fill:#bd123e;stroke:#ff8aa4;stroke-width:1.5;transform-origin:48px 44px;animation:heartRight .8s ease-in-out infinite alternate}
 .heart-crack{fill:none;stroke:#fff0f3;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 3;animation:crackFlash .55s steps(2,end) infinite}
 .heart-shard{position:absolute;width:9px;height:13px;background:linear-gradient(145deg,#ff9aad,#e91d4e);clip-path:polygon(50% 0,100% 45%,45% 100%,0 48%);filter:drop-shadow(0 0 5px #ff315b);opacity:0;animation:shardFly 1.25s ease-out infinite}
-.heart-shard.s1{left:30%;top:36%;--dx:-32px;--dy:-34px;animation-delay:0s}
-.heart-shard.s2{right:29%;top:30%;--dx:37px;--dy:-29px;animation-delay:.25s}
-.heart-shard.s3{left:42%;bottom:16%;--dx:-15px;--dy:38px;animation-delay:.5s}
-.heart-shard.s4{right:40%;bottom:20%;--dx:23px;--dy:31px;animation-delay:.75s}
-@keyframes heartPulse{to{transform:scale(1.07) rotate(-2deg)}}
-@keyframes heartLeft{to{transform:translate(-5px,-2px) rotate(-8deg)}}
-@keyframes heartRight{to{transform:translate(6px,2px) rotate(9deg)}}
-@keyframes crackFlash{50%{opacity:.25}}
+.heart-shard.s1{left:30%;top:36%;--dx:-32px;--dy:-34px;animation-delay:0s}.heart-shard.s2{right:29%;top:30%;--dx:37px;--dy:-29px;animation-delay:.25s}.heart-shard.s3{left:42%;bottom:16%;--dx:-15px;--dy:38px;animation-delay:.5s}.heart-shard.s4{right:40%;bottom:20%;--dx:23px;--dy:31px;animation-delay:.75s}
+@keyframes heartPulse{to{transform:scale(1.07) rotate(-2deg)}}@keyframes heartLeft{to{transform:translate(-5px,-2px) rotate(-8deg)}}@keyframes heartRight{to{transform:translate(6px,2px) rotate(9deg)}}@keyframes crackFlash{50%{opacity:.25}}
 @keyframes shardFly{0%,15%{opacity:0;transform:translate(0,0) rotate(0) scale(.5)}30%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(150deg) scale(.2)}}
-
-/* Brief whole-screen shake after every wrong answer */
-.screen.active.shake{
-  animation: phoneShake .62s cubic-bezier(.36,.07,.19,.97) both;
-  transform-origin: center center;
-}
-@keyframes phoneShake{
-  0%,100%{transform:translate3d(0,0,0) rotate(0)}
-  10%,50%,90%{transform:translate3d(-7px,0,0) rotate(-.7deg)}
-  20%,60%{transform:translate3d(7px,0,0) rotate(.7deg)}
-  30%,70%{transform:translate3d(-5px,0,0) rotate(-.45deg)}
-  40%,80%{transform:translate3d(5px,0,0) rotate(.45deg)}
-}
-
+.screen.active.shake{animation:phoneShake .62s cubic-bezier(.36,.07,.19,.97) both;transform-origin:center center}
+@keyframes phoneShake{0%,100%{transform:translate3d(0,0,0) rotate(0)}10%,50%,90%{transform:translate3d(-7px,0,0) rotate(-.7deg)}20%,60%{transform:translate3d(7px,0,0) rotate(.7deg)}30%,70%{transform:translate3d(-5px,0,0) rotate(-.45deg)}40%,80%{transform:translate3d(5px,0,0) rotate(.45deg)}}
 @media(max-width:390px){.panel{padding:27px 16px}.option{font-size:14px;padding:13px}}
-
-/* Persistent animated starfield: visible from the first screen to the last */
-#starfield{
-  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-  contain:strict;
-}
-.star{
-  position:absolute;display:block;width:var(--size,3px);height:var(--size,3px);
-  left:var(--x);top:var(--y);border-radius:50%;
-  background:#fff9ff;
-  box-shadow:0 0 5px 1px #f5dfff,0 0 12px 2px #cda6ff;
-  opacity:.2;transform:scale(.65);
-  animation:starGlow var(--duration,3s) ease-in-out var(--delay,0s) infinite;
-}
-.star.cross:before,.star.cross:after{
-  content:"";position:absolute;left:50%;top:50%;background:inherit;
-  transform:translate(-50%,-50%);border-radius:3px;
-}
-.star.cross:before{width:1px;height:calc(var(--size,3px)*4.5)}
-.star.cross:after{height:1px;width:calc(var(--size,3px)*4.5)}
-@keyframes starGlow{
-  0%,100%{opacity:.16;transform:scale(.55) rotate(0deg);filter:brightness(.85)}
-  45%{opacity:1;transform:scale(1.35) rotate(35deg);filter:brightness(1.5)}
-  60%{opacity:.72;transform:scale(.95) rotate(55deg)}
-}
-
-
-/* Fireworks for every correct answer */
-#fireworks-layer{
-  position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden;
-}
-.firework-burst{
-  position:absolute;left:var(--fx);top:var(--fy);width:8px;height:8px;
-  border-radius:50%;animation:burstFade 1.25s ease-out forwards;
-}
-.firework-burst i{
-  position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;
-  background:var(--color);box-shadow:0 0 8px var(--color),0 0 15px var(--color);
-  transform:rotate(var(--angle)) translateY(0) scale(.65);
-  animation:fireworkRay 1.05s cubic-bezier(.12,.7,.25,1) forwards;
-  animation-delay:var(--delay,0s);
-}
-@keyframes fireworkRay{
-  0%{opacity:1;transform:rotate(var(--angle)) translateY(0) scale(.5)}
-  72%{opacity:1}
-  100%{opacity:0;transform:rotate(var(--angle)) translateY(var(--distance)) scale(.05)}
-}
+#starfield{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+.star{position:absolute;display:block;width:var(--size,3px);height:var(--size,3px);left:var(--x);top:var(--y);border-radius:50%;background:#fff9ff;box-shadow:0 0 5px 1px #f5dfff,0 0 12px 2px #cda6ff;opacity:.2;transform:scale(.65);animation:starGlow var(--duration,3s) ease-in-out var(--delay,0s) infinite}
+.star.cross:before,.star.cross:after{content:"";position:absolute;left:50%;top:50%;background:inherit;transform:translate(-50%,-50%);border-radius:3px}
+.star.cross:before{width:1px;height:calc(var(--size,3px)*4.5)}.star.cross:after{height:1px;width:calc(var(--size,3px)*4.5)}
+@keyframes starGlow{0%,100%{opacity:.16;transform:scale(.55) rotate(0);filter:brightness(.85)}45%{opacity:1;transform:scale(1.35) rotate(35deg);filter:brightness(1.5)}60%{opacity:.72;transform:scale(.95) rotate(55deg)}}
+#fireworks-layer{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.firework-burst{position:absolute;left:var(--fx);top:var(--fy);width:8px;height:8px;border-radius:50%;animation:burstFade 1.25s ease-out forwards}
+.firework-burst i{position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;background:var(--color);box-shadow:0 0 8px var(--color),0 0 15px var(--color);transform:rotate(var(--angle)) translateY(0) scale(.65);animation:fireworkRay 1.05s cubic-bezier(.12,.7,.25,1) forwards;animation-delay:var(--delay,0s)}
+@keyframes fireworkRay{0%{opacity:1;transform:rotate(var(--angle)) translateY(0) scale(.5)}72%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateY(var(--distance)) scale(.05)}}
 @keyframes burstFade{0%,75%{opacity:1}100%{opacity:0}}
-
 </style>
 </head>
 <body>
 <div id="starfield" aria-hidden="true"></div>
 <div id="fireworks-layer" aria-hidden="true"></div>
 
+<section class="screen active" id="welcome"><div class="panel">
+ <div class="moon">☾</div><div class="eyebrow">A little universe, just for you</div><div class="gate"></div><h1>A Secret Place</h1>
+ <p>Somewhere in this universe, there is a little place made just for you. Welcome, Oybek. But first... you'll have to find your way in.</p>
+ <button class="main-btn" onclick="showScreen('entryPuzzle')">ENTER MY LITTLE UNIVERSE ✦</button>
+</div></section>
 
-<section class="screen active" id="welcome">
- <div class="panel">
-  <div class="moon">☾</div><div class="eyebrow">A little universe, just for you</div>
-  <div class="gate"></div><h1>A Secret Place</h1>
-  <p>Somewhere in this universe, there is a little place made just for you. Welcome, Oybek. But first... you'll have to find your way in.</p>
-  <button class="main-btn" onclick="showScreen('entryPuzzle')">ENTER MY LITTLE UNIVERSE ✦</button>
+<section class="screen" id="entryPuzzle"><div class="panel">
+ <div class="eyebrow">One little question</div><h2>How do I like you to be with me?</h2>
+ <input class="answer-input" id="roughAnswer" placeholder="Your answer..." autocomplete="off">
+ <div class="feedback" id="roughFeedback"></div>
+ <button class="main-btn" onclick="checkRough()">UNLOCK ✦</button>
+</div></section>
+
+<section class="screen" id="entryCorrect"><div class="panel">
+ <div class="eyebrow">You found your way in</div><h1>Awww...</h1>
+ <p>My little cute boy is soo responsible. Shiyincha 🫶🏻</p>
+ <p class="small">You found your way in, Oybek. And this little universe is only getting started.</p>
+ <button class="main-btn" onclick="showScreen('chapter')">CONTINUE ✦</button>
+</div></section>
+
+<section class="screen" id="chapter"><div class="panel">
+ <div class="chapter">Chapter II · The Princess's Little Games</div><h1>Awww... Look who's here!</h1>
+ <p>My knight, my love, my troublemaker, my hero, love of my life... 🫠🌸💘</p>
+ <p>Soo fine... My cutie knight made me proud again. Just as I expected him to. 🫠🌸💘</p>
+ <p>Let's see how you'll handle your princess's little games. 😏🫦❤️‍🔥</p>
+ <button class="main-btn" onclick="showScreen('questionOne')">ACCEPT THE CHALLENGES ✦</button>
+</div></section>
+
+<section class="screen" id="questionOne"><div class="panel">
+ <div class="chapter">The Princess's Little Games · Question 01</div><h2>How did our very first conversation begin?</h2>
+ <div class="option-list" id="options">
+  <button class="option" onclick="answerQuestion('A')"><span class="letter">A</span><span>Saying “Let's improve our English together.”</span></button>
+  <button class="option" onclick="answerQuestion('B')"><span class="letter">B</span><span>Saying “Can we talk in private, if you don't mind? It's not very comfortable for me here.”</span></button>
+  <button class="option" onclick="answerQuestion('C')"><span class="letter">C</span><span>Sending me a long message, deleting it, and saying, “Sorry, I sent that by mistake. It was meant for my friend.”</span></button>
  </div>
-</section>
-
-<section class="screen" id="entryPuzzle">
- <div class="panel">
-  <div class="eyebrow">One little question</div><h2>How do I like you to be with me?</h2>
-  <input class="answer-input" id="roughAnswer" placeholder="Your answer..." autocomplete="off">
-  <div class="feedback" id="roughFeedback"></div>
-  <button class="main-btn" onclick="checkRough()">UNLOCK ✦</button>
+ <div class="reaction correct" id="correctReaction">
+  <div class="flower-area" aria-hidden="true"><span class="spark a">✧</span><span class="spark b">✦</span><span class="spark c">✧</span><span class="spark d">✦</span>
+   <svg class="flower" viewBox="0 0 100 100"><defs><linearGradient id="petals" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5ff"/><stop offset=".48" stop-color="#f4b8e8"/><stop offset="1" stop-color="#b78be8"/></linearGradient></defs><path class="petal" d="M50 4 L64 36 L96 50 L64 64 L50 96 L36 64 L4 50 L36 36 Z"/><path class="petal" d="M50 19 L59 41 L81 50 L59 59 L50 81 L41 59 L19 50 L41 41 Z"/><path d="M50 29 L71 50 L50 71 L29 50 Z" fill="#fff0ff"/><circle class="core" cx="50" cy="50" r="5"/></svg>
+   <svg class="flower secondary" viewBox="0 0 100 100"><path class="petal" d="M50 4 L64 36 L96 50 L64 64 L50 96 L36 64 L4 50 L36 36 Z"/><path d="M50 29 L71 50 L50 71 L29 50 Z" fill="#fff0ff"/><circle class="core" cx="50" cy="50" r="5"/></svg>
+  </div>
+  <h2>Heeeh?</h2><p>You remember a lot about us, right? My sweet maniac.</p>
+  <button class="main-btn" onclick="showScreen('questionTwo')">Next Question ✦</button>
  </div>
-</section>
-
-<section class="screen" id="entryCorrect">
- <div class="panel"><div class="eyebrow">You found your way in</div><h1>Awww...</h1>
-  <p>My little cute boy is soo responsible. Shiyincha 🫶🏻</p>
-  <p class="small">You found your way in, Oybek. And this little universe is only getting started.</p>
-  <button class="main-btn" onclick="showScreen('chapter')">CONTINUE ✦</button>
+ <div class="reaction wrong" id="wrongReaction"><div class="fire-area" aria-hidden="true"><span class="ember e1"></span><span class="ember e2"></span><span class="ember e3"></span><span class="ember e4"></span><div class="flame"></div></div>
+  <h2>HOW?!</h2><p>How dare you?! Try again, like a good little boy!!!</p><button class="try-btn" onclick="tryAgain()">TRY AGAIN ✦</button>
  </div>
-</section>
+</div></section>
 
-<section class="screen" id="chapter">
- <div class="panel"><div class="chapter">Chapter II · The Princess's Little Games</div>
-  <h1>Awww... Look who's here!</h1>
-  <p>My knight, my love, my troublemaker, my hero, love of my life... 🫠🌸💘</p>
-  <p>Soo fine... My cutie knight made me proud again. Just as I expected him to. 🫠🌸💘</p>
-  <p>Let's see how you'll handle your princess's little games. 😏🫦❤️‍🔥</p>
-  <button class="main-btn" onclick="showScreen('questionOne')">ACCEPT THE CHALLENGES ✦</button>
+<section class="screen" id="questionTwo"><div class="panel">
+ <div class="chapter">The Princess's Little Games · Question 02</div><h2>What did you do when I felt bad and said something rude about myself?</h2>
+ <div class="option-list" id="optionsTwo">
+  <button class="option" onclick="answerQuestionTwo('A')"><span class="letter">A</span><span>You wrote a biography about me and then said “I actually made it for your birthday. But you need to read it right now.”</span></button>
+  <button class="option" onclick="answerQuestionTwo('B')"><span class="letter">B</span><span>You made a video and confessed me.</span></button>
+  <button class="option" onclick="answerQuestionTwo('C')"><span class="letter">C</span><span>You sent “Watermelon Sugar” song by Harry Styles.</span></button>
  </div>
-</section>
-
-<section class="screen" id="questionOne">
- <div class="panel">
-  <div class="chapter">The Princess's Little Games · Question 01</div>
-  <h2>How did our very first conversation begin?</h2>
-  <div class="option-list" id="options">
-   <button class="option" onclick="answerQuestion('A')"><span class="letter">A</span><span>Saying “Let's improve our English together.”</span></button>
-   <button class="option" onclick="answerQuestion('B')"><span class="letter">B</span><span>Saying “Can we talk in private, if you don't mind? It's not very comfortable for me here.”</span></button>
-   <button class="option" onclick="answerQuestion('C')"><span class="letter">C</span><span>Sending me a long message, deleting it, and saying, “Sorry, I sent that by mistake. It was meant for my friend.”</span></button>
-  </div>
-
-  <div class="reaction correct" id="correctReaction">
-   <div class="flower-area" aria-hidden="true">
-    <span class="spark a">✧</span><span class="spark b">✦</span><span class="spark c">✧</span><span class="spark d">✦</span>
-    <svg class="flower" viewBox="0 0 100 100">
-     <defs><linearGradient id="petals" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5ff"/><stop offset=".48" stop-color="#f4b8e8"/><stop offset="1" stop-color="#b78be8"/></linearGradient></defs>
-     <path class="petal" d="M50 4 L64 36 L96 50 L64 64 L50 96 L36 64 L4 50 L36 36 Z"/>
-     <path class="petal" d="M50 19 L59 41 L81 50 L59 59 L50 81 L41 59 L19 50 L41 41 Z"/>
-     <path d="M50 29 L71 50 L50 71 L29 50 Z" fill="#fff0ff"/><circle class="core" cx="50" cy="50" r="5"/>
-    </svg>
-    <svg class="flower secondary" viewBox="0 0 100 100">
-     <path class="petal" d="M50 4 L64 36 L96 50 L64 64 L50 96 L36 64 L4 50 L36 36 Z"/>
-     <path d="M50 29 L71 50 L50 71 L29 50 Z" fill="#fff0ff"/><circle class="core" cx="50" cy="50" r="5"/>
-    </svg>
-   </div>
-   <h2>Heeeh?</h2><p>You remember a lot about us, right? My sweet maniac.</p>
-   <button class="main-btn" id="nextQuestionButton" onclick="showScreen('questionTwo')">Next Question ✦</button>
-  </div>
-
-  <div class="reaction wrong" id="wrongReaction">
-   <div class="fire-area" aria-hidden="true">
-    <span class="ember e1"></span><span class="ember e2"></span><span class="ember e3"></span><span class="ember e4"></span>
-    <div class="flame"></div>
-   </div>
-   <h2>HOW?!</h2><p>How dare you?! Try again, like a good little boy!!!</p>
-   <button class="try-btn" onclick="tryAgain()">TRY AGAIN ✦</button>
-  </div>
+ <div class="reaction correct" id="correctReactionTwo"><div class="flower-area" aria-hidden="true"><span class="spark a">✧</span><span class="spark b">✦</span><span class="spark c">✧</span><span class="spark d">✦</span>
+  <svg class="flower" viewBox="0 0 100 100"><defs><linearGradient id="petalsTwo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5ff"/><stop offset=".48" stop-color="#f4b8e8"/><stop offset="1" stop-color="#b78be8"/></linearGradient></defs><path d="M50 4 L64 36 L96 50 L64 64 L50 96 L36 64 L4 50 L36 36 Z" fill="url(#petalsTwo)" stroke="#ffe9ff" stroke-width="1.2"/><path d="M50 19 L59 41 L81 50 L59 59 L50 81 L41 59 L19 50 L41 41 Z" fill="#fff0ff"/><circle cx="50" cy="50" r="5" fill="#fff"/></svg>
+  <svg class="flower secondary" viewBox="0 0 100 100"><path d="M50 4 L64 36 L96 50 L64 64 L50 96 L36 64 L4 50 L36 36 Z" fill="url(#petalsTwo)" stroke="#ffe9ff" stroke-width="1.2"/><path d="M50 29 L71 50 L50 71 L29 50 Z" fill="#fff0ff"/><circle cx="50" cy="50" r="5" fill="#fff"/></svg>
+ </div><h2>Yaaayyyy...</h2><p>Still can rememberrr...!!!</p>
+  <button class="main-btn" onclick="showScreen('questionThree')">Next Question ✦</button>
  </div>
-</section>
-
-<section class="screen" id="questionTwo">
- <div class="panel">
-  <div class="chapter">The Princess's Little Games · Question 02</div>
-  <h2>What did you do when I felt bad and said something rude about myself?</h2>
-  <div class="option-list" id="optionsTwo">
-   <button class="option" onclick="answerQuestionTwo('A')"><span class="letter">A</span><span>You wrote a biography about me and then said “I actually made it for your birthday. But you need to read it right now.”</span></button>
-   <button class="option" onclick="answerQuestionTwo('B')"><span class="letter">B</span><span>You made a video and confessed me.</span></button>
-   <button class="option" onclick="answerQuestionTwo('C')"><span class="letter">C</span><span>You sent “Watermelon Sugar” song by Harry Styles.</span></button>
-  </div>
-
-  <div class="reaction correct" id="correctReactionTwo">
-   <div class="flower-area" aria-hidden="true">
-    <span class="spark a">✧</span><span class="spark b">✦</span><span class="spark c">✧</span><span class="spark d">✦</span>
-    <svg class="flower" viewBox="0 0 100 100">
-     <defs><linearGradient id="petalsTwo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5ff"/><stop offset=".48" stop-color="#f4b8e8"/><stop offset="1" stop-color="#b78be8"/></linearGradient></defs>
-     <path d="M50 4 L64 36 L96 50 L64 64 L50 96 L36 64 L4 50 L36 36 Z" fill="url(#petalsTwo)" stroke="#ffe9ff" stroke-width="1.2"/>
-     <path d="M50 19 L59 41 L81 50 L59 59 L50 81 L41 59 L19 50 L41 41 Z" fill="#fff0ff"/><circle cx="50" cy="50" r="5" fill="#fff"/>
-    </svg>
-    <svg class="flower secondary" viewBox="0 0 100 100">
-     <path d="M50 4 L64 36 L96 50 L64 64 L50 96 L36 64 L4 50 L36 36 Z" fill="url(#petalsTwo)" stroke="#ffe9ff" stroke-width="1.2"/>
-     <path d="M50 29 L71 50 L50 71 L29 50 Z" fill="#fff0ff"/><circle cx="50" cy="50" r="5" fill="#fff"/>
-    </svg>
-   </div>
-   <h2>Yaaayyyy...</h2><p>Still can rememberrr...!!!</p>
-  </div>
-
-  <div class="reaction wrong" id="wrongReactionTwo">
-   <div class="fire-area" aria-hidden="true">
-    <span class="ember e1"></span><span class="ember e2"></span><span class="ember e3"></span><span class="ember e4"></span>
-    <div class="flame"></div>
-   </div>
-   <div class="heart-break-area" aria-hidden="true">
-    <span class="heart-shard s1"></span><span class="heart-shard s2"></span><span class="heart-shard s3"></span><span class="heart-shard s4"></span>
-    <div class="broken-heart">
-     <svg viewBox="0 0 100 90" role="presentation">
-      <path class="heart-left" d="M49 78 C39 69 8 48 8 27 C8 8 32 2 46 18 L50 24 L49 78Z"/>
-      <path class="heart-right" d="M51 78 C62 68 92 48 92 27 C92 8 68 2 54 18 L50 24 L51 78Z"/>
-      <path class="heart-crack" d="M50 22 L43 35 L53 43 L45 54 L53 62 L49 77"/>
-     </svg>
-    </div>
-   </div>
-   <h2>Oh, really?</h2><p>I thought you would remember it. You made me disappointed.</p>
-   <button class="try-btn" onclick="tryAgainTwo()">TRY AGAIN ✦</button>
-  </div>
+ <div class="reaction wrong" id="wrongReactionTwo">
+  <div class="fire-area" aria-hidden="true"><span class="ember e1"></span><span class="ember e2"></span><span class="ember e3"></span><span class="ember e4"></span><div class="flame"></div></div>
+  <div class="heart-break-area" aria-hidden="true"><span class="heart-shard s1"></span><span class="heart-shard s2"></span><span class="heart-shard s3"></span><span class="heart-shard s4"></span><div class="broken-heart"><svg viewBox="0 0 100 90" role="presentation"><path class="heart-left" d="M49 78 C39 69 8 48 8 27 C8 8 32 2 46 18 L50 24 L49 78Z"/><path class="heart-right" d="M51 78 C62 68 92 48 92 27 C92 8 68 2 54 18 L50 24 L51 78Z"/><path class="heart-crack" d="M50 22 L43 35 L53 43 L45 54 L53 62 L49 77"/></svg></div></div>
+  <h2>Oh, really?</h2><p>I thought you would remember it. You made me disappointed.</p><button class="try-btn" onclick="tryAgainTwo()">TRY AGAIN ✦</button>
  </div>
-</section>
+</div></section>
 
+<section class="screen" id="questionThree"><div class="panel">
+ <div class="chapter">The Princess's Little Games · Question 03</div>
+ <h2>What did we want to watch in our first movie night?</h2>
+ <div class="option-list" id="optionsThree">
+  <button class="option" onclick="answerQuestionThree('A')"><span class="letter">A</span><span>"Suzume" anime, but the website didn't let us, it just kept logging.</span></button>
+  <button class="option" onclick="answerQuestionThree('B')"><span class="letter">B</span><span>"Greenland" movie. But we couldn't watch because of downloading stuff, so we talked for hours instead.</span></button>
+  <button class="option" onclick="answerQuestionThree('C')"><span class="letter">C</span><span>We listened South Korean Pop songs with K-pop and talked for hours.</span></button>
+ </div>
+ <div class="reaction correct" id="correctReactionThree">
+  <div class="flower-area" aria-hidden="true"><span class="spark a">✧</span><span class="spark b">✦</span><span class="spark c">✧</span><span class="spark d">✦</span>
+   <svg class="flower" viewBox="0 0 100 100"><path class="petal" d="M50 4 L64 36 L96 50 L64 64 L50 96 L36 64 L4 50 L36 36 Z"/><path class="petal" d="M50 19 L59 41 L81 50 L59 59 L50 81 L41 59 L19 50 L41 41 Z"/><path d="M50 29 L71 50 L50 71 L29 50 Z" fill="#fff0ff"/><circle class="core" cx="50" cy="50" r="5"/></svg>
+  </div>
+  <h2>Awww...</h2><p>I didn't believe you would remember it.</p>
+ </div>
+ <div class="reaction wrong" id="wrongReactionThree">
+  <div class="fire-area" aria-hidden="true"><span class="ember e1"></span><span class="ember e2"></span><span class="ember e3"></span><span class="ember e4"></span><div class="flame"></div></div>
+  <div class="heart-break-area" aria-hidden="true"><span class="heart-shard s1"></span><span class="heart-shard s2"></span><span class="heart-shard s3"></span><span class="heart-shard s4"></span><div class="broken-heart"><svg viewBox="0 0 100 90"><path class="heart-left" d="M49 78 C39 69 8 48 8 27 C8 8 32 2 46 18 L50 24 L49 78Z"/><path class="heart-right" d="M51 78 C62 68 92 48 92 27 C92 8 68 2 54 18 L50 24 L51 78Z"/><path class="heart-crack" d="M50 22 L43 35 L53 43 L45 54 L53 62 L49 77"/></svg></div></div>
+  <h2>Hmm...</h2><p>Okay. No problem. You can try again... .</p><button class="try-btn" onclick="tryAgainThree()">TRY AGAIN ✦</button>
+ </div>
+</div></section>
 
 <script>
 (function(){
-  const field = document.getElementById('starfield');
-  if (!field) return;
-  field.innerHTML = '<span class="star cross" style="--x:11%;--y:7%;--size:2px;--duration:2.2s;--delay:-0.0s"></span><span class="star" style="--x:48%;--y:68%;--size:2.5px;--duration:2.8s;--delay:-0.27s"></span><span class="star" style="--x:85%;--y:29%;--size:3px;--duration:3.4s;--delay:-0.54s"></span><span class="star" style="--x:22%;--y:90%;--size:3.5px;--duration:4.1s;--delay:-0.81s"></span><span class="star" style="--x:59%;--y:51%;--size:4px;--duration:4.7s;--delay:-1.08s"></span><span class="star" style="--x:96%;--y:12%;--size:2px;--duration:2.2s;--delay:-1.35s"></span><span class="star" style="--x:33%;--y:73%;--size:2.5px;--duration:2.8s;--delay:-1.62s"></span><span class="star cross" style="--x:70%;--y:34%;--size:3px;--duration:3.4s;--delay:-1.89s"></span><span class="star" style="--x:7%;--y:95%;--size:3.5px;--duration:4.1s;--delay:-2.16s"></span><span class="star" style="--x:44%;--y:56%;--size:4px;--duration:4.7s;--delay:-2.43s"></span><span class="star" style="--x:81%;--y:17%;--size:2px;--duration:2.2s;--delay:-2.7s"></span><span class="star" style="--x:18%;--y:78%;--size:2.5px;--duration:2.8s;--delay:-0.0s"></span><span class="star" style="--x:55%;--y:39%;--size:3px;--duration:3.4s;--delay:-0.27s"></span><span class="star" style="--x:92%;--y:0%;--size:3.5px;--duration:4.1s;--delay:-0.54s"></span><span class="star cross" style="--x:29%;--y:61%;--size:4px;--duration:4.7s;--delay:-0.81s"></span><span class="star" style="--x:66%;--y:22%;--size:2px;--duration:2.2s;--delay:-1.08s"></span><span class="star" style="--x:3%;--y:83%;--size:2.5px;--duration:2.8s;--delay:-1.35s"></span><span class="star" style="--x:40%;--y:44%;--size:3px;--duration:3.4s;--delay:-1.62s"></span><span class="star" style="--x:77%;--y:5%;--size:3.5px;--duration:4.1s;--delay:-1.89s"></span><span class="star" style="--x:14%;--y:66%;--size:4px;--duration:4.7s;--delay:-2.16s"></span><span class="star" style="--x:51%;--y:27%;--size:2px;--duration:2.2s;--delay:-2.43s"></span><span class="star cross" style="--x:88%;--y:88%;--size:2.5px;--duration:2.8s;--delay:-2.7s"></span><span class="star" style="--x:25%;--y:49%;--size:3px;--duration:3.4s;--delay:-0.0s"></span><span class="star" style="--x:62%;--y:10%;--size:3.5px;--duration:4.1s;--delay:-0.27s"></span><span class="star" style="--x:99%;--y:71%;--size:4px;--duration:4.7s;--delay:-0.54s"></span><span class="star" style="--x:36%;--y:32%;--size:2px;--duration:2.2s;--delay:-0.81s"></span><span class="star" style="--x:73%;--y:93%;--size:2.5px;--duration:2.8s;--delay:-1.08s"></span><span class="star" style="--x:10%;--y:54%;--size:3px;--duration:3.4s;--delay:-1.35s"></span><span class="star cross" style="--x:47%;--y:15%;--size:3.5px;--duration:4.1s;--delay:-1.62s"></span><span class="star" style="--x:84%;--y:76%;--size:4px;--duration:4.7s;--delay:-1.89s"></span><span class="star" style="--x:21%;--y:37%;--size:2px;--duration:2.2s;--delay:-2.16s"></span><span class="star" style="--x:58%;--y:98%;--size:2.5px;--duration:2.8s;--delay:-2.43s"></span><span class="star" style="--x:95%;--y:59%;--size:3px;--duration:3.4s;--delay:-2.7s"></span><span class="star" style="--x:32%;--y:20%;--size:3.5px;--duration:4.1s;--delay:-0.0s"></span><span class="star" style="--x:69%;--y:81%;--size:4px;--duration:4.7s;--delay:-0.27s"></span><span class="star cross" style="--x:6%;--y:42%;--size:2px;--duration:2.2s;--delay:-0.54s"></span><span class="star" style="--x:43%;--y:3%;--size:2.5px;--duration:2.8s;--delay:-0.81s"></span><span class="star" style="--x:80%;--y:64%;--size:3px;--duration:3.4s;--delay:-1.08s"></span><span class="star" style="--x:17%;--y:25%;--size:3.5px;--duration:4.1s;--delay:-1.35s"></span><span class="star" style="--x:54%;--y:86%;--size:4px;--duration:4.7s;--delay:-1.62s"></span><span class="star" style="--x:91%;--y:47%;--size:2px;--duration:2.2s;--delay:-1.89s"></span><span class="star" style="--x:28%;--y:8%;--size:2.5px;--duration:2.8s;--delay:-2.16s"></span><span class="star cross" style="--x:65%;--y:69%;--size:3px;--duration:3.4s;--delay:-2.43s"></span><span class="star" style="--x:2%;--y:30%;--size:3.5px;--duration:4.1s;--delay:-2.7s"></span><span class="star" style="--x:39%;--y:91%;--size:4px;--duration:4.7s;--delay:-0.0s"></span><span class="star" style="--x:76%;--y:52%;--size:2px;--duration:2.2s;--delay:-0.27s"></span><span class="star" style="--x:13%;--y:13%;--size:2.5px;--duration:2.8s;--delay:-0.54s"></span><span class="star" style="--x:50%;--y:74%;--size:3px;--duration:3.4s;--delay:-0.81s"></span><span class="star" style="--x:87%;--y:35%;--size:3.5px;--duration:4.1s;--delay:-1.08s"></span><span class="star cross" style="--x:24%;--y:96%;--size:4px;--duration:4.7s;--delay:-1.35s"></span><span class="star" style="--x:61%;--y:57%;--size:2px;--duration:2.2s;--delay:-1.62s"></span><span class="star" style="--x:98%;--y:18%;--size:2.5px;--duration:2.8s;--delay:-1.89s"></span><span class="star" style="--x:35%;--y:79%;--size:3px;--duration:3.4s;--delay:-2.16s"></span><span class="star" style="--x:72%;--y:40%;--size:3.5px;--duration:4.1s;--delay:-2.43s"></span><span class="star" style="--x:9%;--y:1%;--size:4px;--duration:4.7s;--delay:-2.7s"></span><span class="star" style="--x:46%;--y:62%;--size:2px;--duration:2.2s;--delay:-0.0s"></span><span class="star cross" style="--x:83%;--y:23%;--size:2.5px;--duration:2.8s;--delay:-0.27s"></span><span class="star" style="--x:20%;--y:84%;--size:3px;--duration:3.4s;--delay:-0.54s"></span>';
+ const field=document.getElementById('starfield');if(!field)return;
+ const positions=[[11,7,2],[48,68,2.5],[85,29,3],[22,90,3.5],[59,51,4],[96,12,2],[33,73,2.5],[70,34,3],[7,95,3.5],[44,56,4],[81,17,2],[18,78,2.5],[55,39,3],[92,0,3.5],[29,61,4],[66,22,2],[3,83,2.5],[40,44,3],[77,5,3.5],[14,66,4],[51,27,2],[88,88,2.5],[25,49,3],[62,10,3.5],[99,71,4],[36,32,2],[73,93,2.5],[10,54,3],[47,15,3.5],[84,76,4],[21,37,2],[58,98,2.5],[95,59,3],[32,20,3.5],[69,81,4],[6,42,2],[43,3,2.5],[80,64,3],[17,25,3.5],[54,86,4],[91,47,2],[28,8,2.5],[65,69,3],[2,30,3.5],[39,91,4],[76,52,2],[13,13,2.5],[50,74,3],[87,35,3.5],[24,96,4],[61,57,2],[98,18,2.5],[35,79,3],[72,40,3.5],[9,1,4],[46,62,2],[83,23,2.5],[20,84,3]];
+ positions.forEach((p,i)=>{const s=document.createElement('span');s.className='star'+(i%7===0?' cross':'');s.style.cssText=`--x:${p[0]}%;--y:${p[1]}%;--size:${p[2]}px;--duration:${2.2+(i%5)*.6}s;--delay:-${(i*.27)%2.8}s`;field.appendChild(s);});
 })();
-</script>
-
-<script>
-
 function wrongAnswerEffect(){
-  // Vibrate the phone where supported and briefly shake the visible answer screen.
-  try{
-    if(navigator.vibrate) navigator.vibrate([110,55,110,45,180]);
-  }catch(error){}
-  const screen=document.querySelector('.screen.active');
-  if(screen){
-    screen.classList.remove('shake');
-    // Restart the animation if the user submits another wrong answer quickly.
-    void screen.offsetWidth;
-    screen.classList.add('shake');
-    window.setTimeout(()=>screen.classList.remove('shake'),700);
-  }
+ try{if(navigator.vibrate)navigator.vibrate([110,55,110,45,180]);}catch(error){}
+ const screen=document.querySelector('.screen.active');
+ if(screen){screen.classList.remove('shake');void screen.offsetWidth;screen.classList.add('shake');window.setTimeout(()=>screen.classList.remove('shake'),700);}
 }
 function correctAnswerEffect(){
-  const layer=document.getElementById('fireworks-layer');
-  if(!layer) return;
-  const colors=['#ffe7a6','#ffb7e8','#d8b8ff','#ffffff','#ffcf8a','#f59bd8'];
-  const bursts=[
-    {x:22,y:28},{x:76,y:24},{x:50,y:42},{x:32,y:62},{x:70,y:68}
-  ];
-  bursts.forEach((point,index)=>{
-    const burst=document.createElement('span');
-    burst.className='firework-burst';
-    burst.style.setProperty('--fx',point.x+'%');
-    burst.style.setProperty('--fy',point.y+'%');
-    for(let ray=0;ray<18;ray++){
-      const spark=document.createElement('i');
-      const angle=(ray*360/18)+(index*13);
-      const distance=(38+(ray%4)*13)+'px';
-      spark.style.setProperty('--angle',angle+'deg');
-      spark.style.setProperty('--distance',distance);
-      spark.style.setProperty('--color',colors[(ray+index)%colors.length]);
-      spark.style.setProperty('--delay',(index*.07)+'s');
-      burst.appendChild(spark);
-    }
-    layer.appendChild(burst);
-    setTimeout(()=>burst.remove(),1500);
-  });
+ const layer=document.getElementById('fireworks-layer');if(!layer)return;
+ const colors=['#ffe7a6','#ffb7e8','#d8b8ff','#ffffff','#ffcf8a','#f59bd8'];
+ const bursts=[{x:22,y:28},{x:76,y:24},{x:50,y:42},{x:32,y:62},{x:70,y:68}];
+ bursts.forEach((point,index)=>{const burst=document.createElement('span');burst.className='firework-burst';burst.style.setProperty('--fx',point.x+'%');burst.style.setProperty('--fy',point.y+'%');
+  for(let ray=0;ray<18;ray++){const spark=document.createElement('i');const angle=ray*360/18+index*13;const distance=(38+(ray%4)*13)+'px';spark.style.setProperty('--angle',angle+'deg');spark.style.setProperty('--distance',distance);spark.style.setProperty('--color',colors[(ray+index)%colors.length]);spark.style.setProperty('--delay',index*.07+'s');burst.appendChild(spark);}
+  layer.appendChild(burst);setTimeout(()=>burst.remove(),1500);
+ });
 }
-
-function showScreen(id){
- document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- window.scrollTo(0,0);
-}
+function showScreen(id){document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
 function checkRough(){
- const value=document.getElementById('roughAnswer').value.trim().toLowerCase();
- const feedback=document.getElementById('roughFeedback');
+ const value=document.getElementById('roughAnswer').value.trim().toLowerCase();const feedback=document.getElementById('roughFeedback');
  if(value==='rough'){feedback.textContent='';correctAnswerEffect();showScreen('entryCorrect');}
  else{wrongAnswerEffect();feedback.textContent='Hmm... are you sure about that, darling? Try again. ✦';}
 }
 document.getElementById('roughAnswer').addEventListener('keydown',event=>{if(event.key==='Enter')checkRough();});
 function answerQuestion(choice){
  document.querySelectorAll('#options .option').forEach(button=>button.disabled=true);
- if(choice==='C'){
-  correctAnswerEffect();
-  document.getElementById('correctReaction').classList.add('show');
- }else{
-  wrongAnswerEffect();
-  document.getElementById('wrongReaction').classList.add('show');
- }
+ if(choice==='C'){correctAnswerEffect();document.getElementById('correctReaction').classList.add('show');}
+ else{wrongAnswerEffect();document.getElementById('wrongReaction').classList.add('show');}
 }
-function tryAgain(){
- document.getElementById('wrongReaction').classList.remove('show');
- document.querySelectorAll('#options .option').forEach(button=>button.disabled=false);
-}
+function tryAgain(){document.getElementById('wrongReaction').classList.remove('show');document.querySelectorAll('#options .option').forEach(button=>button.disabled=false);}
 function answerQuestionTwo(choice){
  document.querySelectorAll('#optionsTwo .option').forEach(button=>button.disabled=true);
- if(choice === 'A'){
-  // Option A is the correct answer: show the celebratory reaction and effects.
-  correctAnswerEffect();
-  document.getElementById('correctReactionTwo').classList.add('show');
- }else{
-  // Options B and C are incorrect: keep the flame, broken heart, and vibration.
-  wrongAnswerEffect();
-  document.getElementById('wrongReactionTwo').classList.add('show');
- }
+ if(choice==='A'){correctAnswerEffect();document.getElementById('correctReactionTwo').classList.add('show');}
+ else{wrongAnswerEffect();document.getElementById('wrongReactionTwo').classList.add('show');}
 }
-function tryAgainTwo(){
- document.getElementById('wrongReactionTwo').classList.remove('show');
- document.querySelectorAll('#optionsTwo .option').forEach(button=>button.disabled=false);
+function tryAgainTwo(){document.getElementById('wrongReactionTwo').classList.remove('show');document.querySelectorAll('#optionsTwo .option').forEach(button=>button.disabled=false);}
+function answerQuestionThree(choice){
+ document.querySelectorAll('#optionsThree .option').forEach(button=>button.disabled=true);
+ if(choice==='B'){correctAnswerEffect();document.getElementById('correctReactionThree').classList.add('show');}
+ else{wrongAnswerEffect();document.getElementById('wrongReactionThree').classList.add('show');}
 }
+function tryAgainThree(){document.getElementById('wrongReactionThree').classList.remove('show');document.querySelectorAll('#optionsThree .option').forEach(button=>button.disabled=false);}
 </script>
 </body>
-  </html>
+</html>
