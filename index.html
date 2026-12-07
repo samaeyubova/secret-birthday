@@ -75,6 +75,20 @@ button{font-family:Georgia,serif;cursor:pointer}
 @keyframes heartRight{to{transform:translate(6px,2px) rotate(9deg)}}
 @keyframes crackFlash{50%{opacity:.25}}
 @keyframes shardFly{0%,15%{opacity:0;transform:translate(0,0) rotate(0) scale(.5)}30%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(150deg) scale(.2)}}
+
+/* Brief whole-screen shake after every wrong answer */
+.screen.active.shake{
+  animation: phoneShake .62s cubic-bezier(.36,.07,.19,.97) both;
+  transform-origin: center center;
+}
+@keyframes phoneShake{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  10%,50%,90%{transform:translate3d(-7px,0,0) rotate(-.7deg)}
+  20%,60%{transform:translate3d(7px,0,0) rotate(.7deg)}
+  30%,70%{transform:translate3d(-5px,0,0) rotate(-.45deg)}
+  40%,80%{transform:translate3d(5px,0,0) rotate(.45deg)}
+}
+
 @media(max-width:390px){.panel{padding:27px 16px}.option{font-size:14px;padding:13px}}
 
 /* Persistent animated starfield: visible from the first screen to the last */
@@ -266,10 +280,18 @@ button{font-family:Georgia,serif;cursor:pointer}
 <script>
 
 function wrongAnswerEffect(){
-  // Vibration works on supported phones/browsers; gracefully ignored elsewhere.
+  // Vibrate the phone where supported and briefly shake the visible answer screen.
   try{
     if(navigator.vibrate) navigator.vibrate([110,55,110,45,180]);
   }catch(error){}
+  const screen=document.querySelector('.screen.active');
+  if(screen){
+    screen.classList.remove('shake');
+    // Restart the animation if the user submits another wrong answer quickly.
+    void screen.offsetWidth;
+    screen.classList.add('shake');
+    window.setTimeout(()=>screen.classList.remove('shake'),700);
+  }
 }
 function correctAnswerEffect(){
   const layer=document.getElementById('fireworks-layer');
@@ -342,4 +364,4 @@ function tryAgainTwo(){
 }
 </script>
 </body>
-</html>
+  </html>
