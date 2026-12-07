@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -58,6 +59,23 @@ button{font-family:Georgia,serif;cursor:pointer}
 .ember{position:absolute;width:5px;height:8px;border-radius:50%;background:#ffb44e;box-shadow:0 0 9px #ff5426;opacity:0;animation:rise 1.7s linear infinite}
 .ember.e1{left:37%;bottom:8%;animation-delay:0s}.ember.e2{left:59%;bottom:5%;animation-delay:.5s}.ember.e3{left:45%;bottom:12%;animation-delay:1s}.ember.e4{left:65%;bottom:0;animation-delay:1.3s}
 @keyframes rise{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(17px,-105px) scale(0)}}
+/* Shattering heart for the second question's wrong answer */
+.heart-break-area{height:112px;display:flex;align-items:center;justify-content:center;position:relative;overflow:visible}
+.broken-heart{width:88px;height:82px;position:relative;filter:drop-shadow(0 0 10px #ff345f) drop-shadow(0 0 22px #e20d3d);animation:heartPulse .55s ease-in-out infinite alternate}
+.broken-heart svg{width:100%;height:100%;overflow:visible}
+.heart-left{fill:#ff315b;stroke:#ffb0c0;stroke-width:1.5;transform-origin:48px 44px;animation:heartLeft .8s ease-in-out infinite alternate}
+.heart-right{fill:#bd123e;stroke:#ff8aa4;stroke-width:1.5;transform-origin:48px 44px;animation:heartRight .8s ease-in-out infinite alternate}
+.heart-crack{fill:none;stroke:#fff0f3;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 3;animation:crackFlash .55s steps(2,end) infinite}
+.heart-shard{position:absolute;width:9px;height:13px;background:linear-gradient(145deg,#ff9aad,#e91d4e);clip-path:polygon(50% 0,100% 45%,45% 100%,0 48%);filter:drop-shadow(0 0 5px #ff315b);opacity:0;animation:shardFly 1.25s ease-out infinite}
+.heart-shard.s1{left:30%;top:36%;--dx:-32px;--dy:-34px;animation-delay:0s}
+.heart-shard.s2{right:29%;top:30%;--dx:37px;--dy:-29px;animation-delay:.25s}
+.heart-shard.s3{left:42%;bottom:16%;--dx:-15px;--dy:38px;animation-delay:.5s}
+.heart-shard.s4{right:40%;bottom:20%;--dx:23px;--dy:31px;animation-delay:.75s}
+@keyframes heartPulse{to{transform:scale(1.07) rotate(-2deg)}}
+@keyframes heartLeft{to{transform:translate(-5px,-2px) rotate(-8deg)}}
+@keyframes heartRight{to{transform:translate(6px,2px) rotate(9deg)}}
+@keyframes crackFlash{50%{opacity:.25}}
+@keyframes shardFly{0%,15%{opacity:0;transform:translate(0,0) rotate(0) scale(.5)}30%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(150deg) scale(.2)}}
 @media(max-width:390px){.panel{padding:27px 16px}.option{font-size:14px;padding:13px}}
 
 /* Persistent animated starfield: visible from the first screen to the last */
@@ -176,6 +194,7 @@ button{font-family:Georgia,serif;cursor:pointer}
     </svg>
    </div>
    <h2>Heeeh?</h2><p>You remember a lot about us, right? My sweet maniac.</p>
+   <button class="main-btn" onclick="showScreen('questionTwo')">NEXT QUESTION ✦</button>
   </div>
 
   <div class="reaction wrong" id="wrongReaction">
@@ -185,6 +204,53 @@ button{font-family:Georgia,serif;cursor:pointer}
    </div>
    <h2>HOW?!</h2><p>How dare you?! Try again, like a good little boy!!!</p>
    <button class="try-btn" onclick="tryAgain()">TRY AGAIN ✦</button>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="questionTwo">
+ <div class="panel">
+  <div class="chapter">The Princess's Little Games · Question 02</div>
+  <h2>What did you do when I felt bad and said something rude about myself?</h2>
+  <div class="option-list" id="optionsTwo">
+   <button class="option" onclick="answerQuestionTwo('A')"><span class="letter">A</span><span>You wrote a biography about me and then said “I actually made it for your birthday. But you need to read it right now.”</span></button>
+   <button class="option" onclick="answerQuestionTwo('B')"><span class="letter">B</span><span>You made a video and confessed me.</span></button>
+   <button class="option" onclick="answerQuestionTwo('C')"><span class="letter">C</span><span>You sent “Watermelon Sugar” song by Harry Styles.</span></button>
+  </div>
+
+  <div class="reaction correct" id="correctReactionTwo">
+   <div class="flower-area" aria-hidden="true">
+    <span class="spark a">✧</span><span class="spark b">✦</span><span class="spark c">✧</span><span class="spark d">✦</span>
+    <svg class="flower" viewBox="0 0 100 100">
+     <defs><linearGradient id="petalsTwo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5ff"/><stop offset=".48" stop-color="#f4b8e8"/><stop offset="1" stop-color="#b78be8"/></linearGradient></defs>
+     <path d="M50 4 L64 36 L96 50 L64 64 L50 96 L36 64 L4 50 L36 36 Z" fill="url(#petalsTwo)" stroke="#ffe9ff" stroke-width="1.2"/>
+     <path d="M50 19 L59 41 L81 50 L59 59 L50 81 L41 59 L19 50 L41 41 Z" fill="#fff0ff"/><circle cx="50" cy="50" r="5" fill="#fff"/>
+    </svg>
+    <svg class="flower secondary" viewBox="0 0 100 100">
+     <path d="M50 4 L64 36 L96 50 L64 64 L50 96 L36 64 L4 50 L36 36 Z" fill="url(#petalsTwo)" stroke="#ffe9ff" stroke-width="1.2"/>
+     <path d="M50 29 L71 50 L50 71 L29 50 Z" fill="#fff0ff"/><circle cx="50" cy="50" r="5" fill="#fff"/>
+    </svg>
+   </div>
+   <h2>Yaaayyyy...</h2><p>Still can rememberrr...!!!</p>
+  </div>
+
+  <div class="reaction wrong" id="wrongReactionTwo">
+   <div class="fire-area" aria-hidden="true">
+    <span class="ember e1"></span><span class="ember e2"></span><span class="ember e3"></span><span class="ember e4"></span>
+    <div class="flame"></div>
+   </div>
+   <div class="heart-break-area" aria-hidden="true">
+    <span class="heart-shard s1"></span><span class="heart-shard s2"></span><span class="heart-shard s3"></span><span class="heart-shard s4"></span>
+    <div class="broken-heart">
+     <svg viewBox="0 0 100 90" role="presentation">
+      <path class="heart-left" d="M49 78 C39 69 8 48 8 27 C8 8 32 2 46 18 L50 24 L49 78Z"/>
+      <path class="heart-right" d="M51 78 C62 68 92 48 92 27 C92 8 68 2 54 18 L50 24 L51 78Z"/>
+      <path class="heart-crack" d="M50 22 L43 35 L53 43 L45 54 L53 62 L49 77"/>
+     </svg>
+    </div>
+   </div>
+   <h2>Oh, really?</h2><p>I thought you would remember it. You made me disappointed.</p>
+   <button class="try-btn" onclick="tryAgainTwo()">TRY AGAIN ✦</button>
   </div>
  </div>
 </section>
@@ -258,6 +324,20 @@ function answerQuestion(choice){
 function tryAgain(){
  document.getElementById('wrongReaction').classList.remove('show');
  document.querySelectorAll('#options .option').forEach(button=>button.disabled=false);
+}
+function answerQuestionTwo(choice){
+ document.querySelectorAll('#optionsTwo .option').forEach(button=>button.disabled=true);
+ if(choice==='A'){
+  correctAnswerEffect();
+  document.getElementById('correctReactionTwo').classList.add('show');
+ }else{
+  wrongAnswerEffect();
+  document.getElementById('wrongReactionTwo').classList.add('show');
+ }
+}
+function tryAgainTwo(){
+ document.getElementById('wrongReactionTwo').classList.remove('show');
+ document.querySelectorAll('#optionsTwo .option').forEach(button=>button.disabled=false);
 }
 </script>
 </body>
