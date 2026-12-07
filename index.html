@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -194,7 +193,7 @@ button{font-family:Georgia,serif;cursor:pointer}
     </svg>
    </div>
    <h2>Heeeh?</h2><p>You remember a lot about us, right? My sweet maniac.</p>
-   <button class="main-btn" onclick="showScreen('questionTwo')">NEXT QUESTION ✦</button>
+   <button class="main-btn" id="nextQuestionButton" onclick="showScreen('questionTwo')">Next Question ✦</button>
   </div>
 
   <div class="reaction wrong" id="wrongReaction">
@@ -327,10 +326,12 @@ function tryAgain(){
 }
 function answerQuestionTwo(choice){
  document.querySelectorAll('#optionsTwo .option').forEach(button=>button.disabled=true);
- if(choice==='A'){
+ if(choice === 'A'){
+  // Option A is the correct answer: show the celebratory reaction and effects.
   correctAnswerEffect();
   document.getElementById('correctReactionTwo').classList.add('show');
  }else{
+  // Options B and C are incorrect: keep the flame, broken heart, and vibration.
   wrongAnswerEffect();
   document.getElementById('wrongReactionTwo').classList.add('show');
  }
